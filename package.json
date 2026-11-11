@@ -1,0 +1,23 @@
+{
+    "name": "kchat",
+    "private": true,
+    "scripts": {
+        "dev": "pnpm --parallel --filter @site/web --filter @site/api dev",
+        "dev:web": "pnpm --filter @site/web dev",
+        "dev:api": "pnpm --filter @site/api dev",
+        "build": "pnpm -r --if-present build",
+        "lint": "eslint apps packages",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "typecheck": "pnpm -r --if-present typecheck"
+    },
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "eslint": "^10.13.0",
+        "eslint-config-prettier": "^10.1.8",
+        "eslint-plugin-solid": "^0.18.1",
+        "globals": "^17.13.0",
+        "prettier": "^3.9.10",
+        "typescript-eslint": "^8.72.0"
+    }
+}
