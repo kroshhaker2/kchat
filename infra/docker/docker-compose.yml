@@ -6,13 +6,13 @@ services:
         ports:
             - '127.0.0.1:5432:5432'
         env_file:
-            - ../../.env
+            - ../../apps/api/.env
         volumes:
-            - postgres-data:/var/lib/postgresql
+            - kchat-pg:/var/lib/postgresql
             - ../postgres/postgres.conf:/etc/postgresql/postgresql.conf:ro
         command:
             ['postgres', '-c', 'config_file=/etc/postgresql/postgresql.conf']
         user: '70:70'
 
 volumes:
-    postgres-data:
+    kchat-pg:

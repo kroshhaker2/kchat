@@ -11,6 +11,18 @@
         "format:check": "prettier --check .",
         "typecheck": "pnpm -r --if-present typecheck"
     },
+    "engines": {
+        "node": "26.x",
+        "pnpm": "12.x"
+    },
+    "packageManager": "pnpm@12.16.1",
+    "devEngines": {
+        "packageManager": {
+            "name": "pnpm",
+            "version": "12.16.1",
+            "onFail": "download"
+        }
+    },
     "devDependencies": {
         "@eslint/js": "^10.0.1",
         "eslint": "^10.13.0",

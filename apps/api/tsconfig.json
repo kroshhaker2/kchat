@@ -1,16 +1,45 @@
 {
-  "compilerOptions": {
-    "target": "ES2023",
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
-    "lib": ["ES2023"],
-    "types": ["node"],
-    "strict": true,
-    "noEmitOnError": true,
-    "esModuleInterop": true,
-    "skipLibCheck": true,
-    "rootDir": "src",
-    "outDir": "dist"
-  },
-  "include": ["src/**/*.ts"]
+    "compilerOptions": {
+        "target": "ES2024",
+        "lib": ["ES2024"],
+
+        "module": "NodeNext",
+        "moduleResolution": "NodeNext",
+        "moduleDetection": "force",
+
+        "rootDir": "src",
+        "outDir": "dist",
+
+        "paths": {
+            "#config/*": ["./src/config/*"],
+            "#db/*": ["./src/db/*"],
+            "#modules/*": ["./src/modules/*"],
+            "#plugins/*": ["./src/plugins/*"],
+            "#shared/*": ["./src/shared/*"]
+        },
+
+        "strict": true,
+        "noUncheckedIndexedAccess": true,
+        "exactOptionalPropertyTypes": true,
+        "noImplicitOverride": true,
+        "noFallthroughCasesInSwitch": true,
+        "noImplicitReturns": true,
+
+        "verbatimModuleSyntax": true,
+        "isolatedModules": true,
+        "resolveJsonModule": true,
+
+        "sourceMap": true,
+        "inlineSources": true,
+
+        "declaration": false,
+        "removeComments": false,
+
+        "skipLibCheck": true,
+        "forceConsistentCasingInFileNames": true,
+
+        "types": ["node"]
+    },
+    "include": ["src/**/*.ts"],
+    "exclude": ["node_modules", "dist", "test"]
 }

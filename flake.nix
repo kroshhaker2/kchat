@@ -21,20 +21,24 @@
             inherit system;
           };
 
-          node = pkgs.nodejs_24;
+          node = pkgs.nodejs_26;
 
-          pnpm = pkgs.pnpm_10.override {
-            nodejs = node;
-          };
+          pnpm = pkgs.pnpm_12;
         in
         {
           default = pkgs.mkShell {
             packages = [
               node
               pnpm
+              pkgs.openssl
+              pkgs.prisma-engines
             ];
 
             shellHook = ''
+              export PKG_CONFIG_PATH="${pkgs.openssl.dev}/lib/pkgconfig"
+              export PRISMA_SCHEMA_ENGINE_BINARY="${pkgs.prisma-engines}/bin/schema-engine"
+              export PRISMA_FMT_BINARY="${pkgs.prisma-engines}/bin/prisma-fmt"
+
               echo "Node: $(node --version)"
               echo "pnpm: $(pnpm --version)"
             '';

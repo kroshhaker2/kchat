@@ -1,0 +1,69 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  USER
+  MODERATOR
+  ADMIN
+}
+
+model User {
+  id           String @id @default(uuid(7)) @db.Uuid
+  publicId     Int    @unique @default(autoincrement())
+  
+  username     String @unique
+  nickname     String
+
+  role         UserRole @default(USER)
+
+  passwordHash String
+
+  chats        Chat[]
+  ownedChats   Chat[] @relation("ChatOwner")
+  messages     Message[]
+
+  deletedAt    DateTime?
+
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Chat {
+  id           String @id @default(uuid(7)) @db.Uuid
+  publicId     Int    @unique @default(autoincrement())
+
+  name         String
+
+  members      User[]
+  messages     Message[]
+
+  ownerId      String @db.Uuid
+  owner        User   @relation("ChatOwner", fields: [ownerId], references: [id])
+
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Message {
+  id           String @id @default(uuid(7)) @db.Uuid
+  publicId     Int    @unique @default(autoincrement())
+
+  content      String
+
+  edited       Boolean @default(false)
+
+  chatId       String @db.Uuid
+  chat         Chat   @relation(fields: [chatId], references: [id], onDelete: Cascade)
+
+  authorId     String @db.Uuid
+  author       User   @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}

@@ -6,6 +6,11 @@ node_modules/
 .env.*
 !.env.example
 
+# Prisma
+prisma/*.db
+prisma/*.db-journal
+src/generated/
+
 dist/
 .output/
 coverage/
