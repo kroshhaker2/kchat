@@ -15,6 +15,7 @@
         "#config/*": "./dist/config/*",
         "#db/*": "./dist/db/*",
         "#modules/*": "./dist/modules/*",
+        "#prisma/*": "./dist/generated/prisma/*",
         "#plugins/*": "./dist/plugins/*",
         "#shared/*": "./dist/shared/*"
     },

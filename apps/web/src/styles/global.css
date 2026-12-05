@@ -1,5 +1,7 @@
+@import './tokens.css';
+
 body {
-    background-color: 111;
+    background-color: var(--bg);
 }
 
 main {

@@ -13,6 +13,7 @@
         "paths": {
             "#config/*": ["./src/config/*"],
             "#db/*": ["./src/db/*"],
+            "#prisma/*": ["./src/generated/prisma/*"],
             "#modules/*": ["./src/modules/*"],
             "#plugins/*": ["./src/plugins/*"],
             "#shared/*": ["./src/shared/*"]

@@ -10,10 +10,14 @@ import {
 } from 'fastify-type-provider-zod';
 
 import { env } from '#config/env.js';
-import { healthPlugin } from '#modules/health/health.plugin.js';
+
+import { healthRoutes } from '#modules/health/health.routes.js';
+import { authRoutes } from '#modules/auth/auth.routes.js';
 
 import { registerErrorHandler } from '#plugins/error-handler.js';
 import { prismaPlugin } from '#plugins/prisma.js';
+import { authenticationPlugin } from '#plugins/authentication.js';
+
 
 export async function buildApp() {
     const app = Fastify({
@@ -56,8 +60,10 @@ export async function buildApp() {
     });
 
     await app.register(prismaPlugin);
+    await app.register(authenticationPlugin);
 
-    await app.register(healthPlugin, { prefix: '/v1/health' });
+    await app.register(healthRoutes, { prefix: '/v1/health' });
+    await app.register(authRoutes, { prefix: '/v1/auth' });
 
     return app;
 }

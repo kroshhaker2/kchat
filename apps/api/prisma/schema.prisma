@@ -28,10 +28,27 @@ model User {
   ownedChats   Chat[] @relation("ChatOwner")
   messages     Message[]
 
+  sessions     Session[]
+
   deletedAt    DateTime?
 
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
+}
+
+
+model Session {
+  id         String @id @default(uuid(7)) @db.Uuid
+
+  tokenHash  String @unique
+
+  userId     String @db.Uuid
+  user       User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt  DateTime @default(now())
+  expiresAt  DateTime
+
+  lastUsedAt DateTime?
 }
 
 model Chat {
