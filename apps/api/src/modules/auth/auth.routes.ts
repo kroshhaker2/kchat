@@ -31,7 +31,7 @@ export const authRoutes: FastifyPluginCallbackZod = (app, _options, done) => {
 
             const session = await authService.login(data);
 
-            if (data.sessionMode === 'token') {
+            if (data.sessionType === 'bearer') {
                 return reply.code(200).send(session);
             }
 
@@ -64,7 +64,7 @@ export const authRoutes: FastifyPluginCallbackZod = (app, _options, done) => {
 
             const session = await authService.register(data);
 
-            if (data.sessionMode === 'token') {
+            if (data.sessionType === 'bearer') {
                 return reply.code(200).send(session);
             }
 

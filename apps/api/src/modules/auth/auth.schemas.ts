@@ -24,7 +24,7 @@ export const loginRequestSchema = z.object({
 
     password: z.string().max(128),
 
-    sessionMode: z.enum(['token', 'cookie']),
+    sessionType: z.enum(['bearer', 'cookie']),
 });
 
 export const registerRequestSchema = z.object({
@@ -40,5 +40,5 @@ export const registerRequestSchema = z.object({
 
     password: z.string().min(12).max(128),
 
-    sessionMode: z.enum(['token', 'cookie']),
+    sessionType: z.enum(['bearer', 'cookie']),
 });

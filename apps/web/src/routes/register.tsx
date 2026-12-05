@@ -8,6 +8,7 @@ export default function Register() {
     const [username, setUsername] = createSignal('');
     const [nickname, setNickname] = createSignal('');
     const [password, setPassword] = createSignal('');
+    const [confirmPassword, setConfirmPassword] = createSignal('');
 
     async function register() {
         try {
@@ -48,6 +49,13 @@ export default function Register() {
                 placeholder="Password"
                 value={password()}
                 onInput={(e) => setPassword(e.currentTarget.value)}
+            />
+
+            <input
+                type="password"
+                placeholder="Confirm password"
+                value={confirmPassword()}
+                onInput={(e) => setConfirmPassword(e.currentTarget.value)}
             />
 
             {error() && <p class="text-red-500">{error()}</p>}
