@@ -15,16 +15,25 @@ export interface Message {
     status: 'pending' | 'sent' | 'failed';
 }
 
+export interface User {
+    id: number;
+    nickname: string;
+    username: string;
+    avatarUrl: string;
+}
+
 class ChatDatabase extends Dexie {
     chats!: EntityTable<Chat, 'id'>;
     messages!: EntityTable<Message, 'id'>;
+    users!: EntityTable<User, 'id'>;
 
     constructor() {
         super('ChatDatabase');
 
-        this.version(1).stores({
+        this.version(2).stores({
             chats: 'id, lastMessageAt',
             messages: 'id, chatId, authorId, createdAt, [chatId+createdAt]',
+            users: 'id',
         });
     }
 }

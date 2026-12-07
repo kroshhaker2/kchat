@@ -1,9 +1,11 @@
-import { createEffect, createSignal, For, onCleanup } from 'solid-js';
+import { createEffect, createResource, createSignal, For, onCleanup } from 'solid-js';
 import { liveQuery } from 'dexie';
 import { db, Message } from '~/lib/db';
 import { messagesService } from '~/lib/services/messages.service';
 
 import styles from './Messages.module.css';
+
+import { usersService } from '~/lib/services/users.service';
 
 interface MessageProps {
     chatId: number;
@@ -27,13 +29,24 @@ export default function Messages(props: MessageProps) {
         onCleanup(() => subscription.unsubscribe());
     });
 
+    return <For each={messages()}>{(message) => <MessageItem message={message} />}</For>;
+}
+
+interface MessageItemProps {
+    message: Message;
+}
+
+function MessageItem(props: MessageItemProps) {
+    const [author] = createResource(
+        () => props.message.authorId,
+        (authorId) => usersService.getById(authorId),
+    );
+
     return (
-        <For each={messages()}>
-            {(message) => (
-                <div class={styles.message}>
-                    {message.authorId}:{message.content}
-                </div>
-            )}
-        </For>
+        <div class="message">
+            <div class="message-author">{author()?.nickname ?? '...'}</div>
+
+            <div class="message-content">{props.message.content}</div>
+        </div>
     );
 }

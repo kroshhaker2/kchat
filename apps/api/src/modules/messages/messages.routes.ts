@@ -8,7 +8,7 @@ import {
 } from './messages.schemas.js';
 import { createMessagesService } from './messages.service.js';
 
-export const messagessRoutes: FastifyPluginCallbackZod = (app, _options, done) => {
+export const messagesRoutes: FastifyPluginCallbackZod = (app, _options, done) => {
     const messagesService = createMessagesService(app.prisma);
 
     app.get(
@@ -50,7 +50,7 @@ export const messagessRoutes: FastifyPluginCallbackZod = (app, _options, done) =
             schema: {
                 tags: ['messages'],
                 response: {
-                    200: messageResponseSchema,
+                    201: messageResponseSchema,
                 },
                 params: chatIdParamsSchema,
                 body: createMessageRequestSchema,
@@ -67,7 +67,7 @@ export const messagessRoutes: FastifyPluginCallbackZod = (app, _options, done) =
 
             const message = await messagesService.create(chatPublicId, user.id, data.content);
 
-            return reply.code(200).send({
+            return reply.code(201).send({
                 chatId: chatPublicId,
                 message: {
                     id: message.publicId,

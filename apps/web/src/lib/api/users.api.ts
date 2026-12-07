@@ -1,0 +1,16 @@
+const API_URL = 'http://localhost:3001';
+
+export const usersApi = {
+    async getById(userId: number) {
+        const response = await fetch(`${API_URL}/v1/users/${userId}`);
+
+        if (!response.ok) {
+            const body = await response.json().catch(() => null);
+            const message = body?.error?.message;
+
+            throw new Error(typeof message === 'string' ? message : 'Не удалось выполнить запрос');
+        }
+
+        return response.json();
+    },
+};
