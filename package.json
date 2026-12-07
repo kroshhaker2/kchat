@@ -1,6 +1,7 @@
 {
     "name": "kchat",
     "private": true,
+    "license": "AGPL-3.0-only",
     "scripts": {
         "dev": "pnpm --parallel --filter @site/web --filter @site/api dev",
         "dev:web": "pnpm --filter @site/web dev",
