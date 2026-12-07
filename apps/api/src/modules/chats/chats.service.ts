@@ -1,5 +1,6 @@
-import type { PrismaClient } from '#prisma/client.js';
-import type { Chat } from './chats.types.js';
+import type { Chat, PrismaClient } from '#prisma/client.js';
+import { AppError } from '#shared/errors/app-error.js';
+import { CHAT_ERRORS } from './chats.errors.js';
 
 export function createChatsService(prisma: PrismaClient) {
     return {
@@ -15,18 +16,24 @@ export function createChatsService(prisma: PrismaClient) {
                         },
                     ],
                 },
-                select: {
-                    publicId: true,
-                    title: true,
-                    lastMessageAt: true,
+            });
+
+            return chats;
+        },
+
+        async getByPublicId(publicId: number, userId: string): Promise<Chat> {
+            const chat = await prisma.chat.findFirst({
+                where: {
+                    publicId,
+                    members: {
+                        some: { id: userId },
+                    },
                 },
             });
 
-            return chats.map((chat) => ({
-                id: chat.publicId,
-                title: chat.title,
-                lastMessageAt: chat.lastMessageAt?.getTime() ?? null,
-            }));
+            if (!chat) throw new AppError(CHAT_ERRORS.CHAT_NOT_FOUND);
+
+            return chat;
         },
 
         async create(userId: string, title: string): Promise<Chat> {
@@ -40,18 +47,9 @@ export function createChatsService(prisma: PrismaClient) {
                         connect: { id: userId },
                     },
                 },
-                select: {
-                    publicId: true,
-                    title: true,
-                    lastMessageAt: true,
-                },
             });
 
-            return {
-                id: chat.publicId,
-                title: chat.title,
-                lastMessageAt: chat.lastMessageAt?.getTime() ?? null,
-            };
+            return chat;
         },
     };
 }

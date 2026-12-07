@@ -1,8 +1,8 @@
-import { useParams } from "@solidjs/router";
+import { useParams } from '@solidjs/router';
 
-import styles from '../chat.module.css'
-import Messages from "~/components/chat/Messages";
-import ChatComposer from "~/components/chat/ChatComposer";
+import styles from '../chat.module.css';
+import Messages from '~/components/chat/Messages';
+import ChatComposer from '~/components/chat/ChatComposer';
 
 export default function ChatPage() {
     const params = useParams();
@@ -16,7 +16,7 @@ export default function ChatPage() {
             </div>
 
             <div class={styles.composerArea}>
-                <ChatComposer />
+                <ChatComposer chatId={chatId()} />
             </div>
         </div>
     );

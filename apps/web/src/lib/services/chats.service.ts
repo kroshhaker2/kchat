@@ -7,8 +7,8 @@ export const chatsService = {
     },
 
     async sync() {
-        const chats = await chatsApi.getMany();
+        const { chats } = await chatsApi.getMany();
 
-        await db.chats.bulkPut(chats.chats);
+        await db.chats.bulkPut(chats);
     },
 };

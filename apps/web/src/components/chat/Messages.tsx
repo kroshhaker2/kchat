@@ -1,7 +1,9 @@
 import { createEffect, createSignal, For, onCleanup } from 'solid-js';
-import './Messages.module.css';
 import { liveQuery } from 'dexie';
 import { db, Message } from '~/lib/db';
+import { messagesService } from '~/lib/services/messages.service';
+
+import styles from './Messages.module.css';
 
 interface MessageProps {
     chatId: number;
@@ -13,6 +15,8 @@ export default function Messages(props: MessageProps) {
     createEffect(() => {
         const chatId = props.chatId;
 
+        messagesService.sync(chatId);
+
         const subscription = liveQuery(() =>
             db.messages.where('chatId').equals(chatId).sortBy('createdAt'),
         ).subscribe({
@@ -23,5 +27,13 @@ export default function Messages(props: MessageProps) {
         onCleanup(() => subscription.unsubscribe());
     });
 
-    return <For each={messages()}>{(message) => <div>{message.content}</div>}</For>;
+    return (
+        <For each={messages()}>
+            {(message) => (
+                <div class={styles.message}>
+                    {message.authorId}:{message.content}
+                </div>
+            )}
+        </For>
+    );
 }

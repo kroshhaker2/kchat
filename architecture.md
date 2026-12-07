@@ -27,3 +27,9 @@
 - trim
 - min: 1
 - max: 100
+
+## message
+### content
+- trim
+- min: 1
+- max: 4096
