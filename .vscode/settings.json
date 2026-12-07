@@ -2,4 +2,6 @@
     "editor.defaultFormatter": "esbenp.prettier-vscode",
     "editor.formatOnSave": true,
     "editor.formatOnPaste": true,
+    "cSpell.words": ["dexie", "solidjs"],
+    "cSpell.language": "en,ru-RU"
 }

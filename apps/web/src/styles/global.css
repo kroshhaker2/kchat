@@ -1,11 +1,19 @@
 @import './tokens.css';
 
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-scrollbar) transparent;
+}
+
 body,
 html {
     padding: 0;
     margin: 0;
+    font-family: var(--font-family);
+    line-height: 1.5;
+    font-weight: 400;
 }
 
 body {
-    background-color: var(--bg);
+    background-color: var(--color-background);
 }

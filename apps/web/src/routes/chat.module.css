@@ -1,38 +1,12 @@
 .layout {
     display: grid;
-    grid-template-columns: 16rem minmax(0, 1fr);
-    min-height: 100dvh;
+    grid-template-columns: 19rem minmax(0, 1fr);
+    height: 100dvh;
+    overflow: hidden;
 }
 
-.sideBar {
-    background-color: #2a2a2a;
-}
-
-.createChat {
-}
-
-.chat {
-    --chat-padding: 24px;
-
-    display: flex;
-    height: 100%;
-    flex-direction: column;
-}
-
-.headerArea {
-    background-color: #3d3d3d;
-    height: 3rem;
-}
-
-.messagesArea {
+main {
     flex: 1;
     min-height: 0;
-    overflow-y: auto;
-    padding-inline: var(--chat-padding);
-}
-
-.composerArea {
-    flex-shrink: 0;
-    display: flex;
-    padding-inline: var(--chat-padding);
+    min-width: 0;
 }

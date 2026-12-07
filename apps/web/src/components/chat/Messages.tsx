@@ -6,6 +6,7 @@ import { messagesService } from '~/lib/services/messages.service';
 import styles from './Messages.module.css';
 
 import { usersService } from '~/lib/services/users.service';
+import { formatTime } from '~/lib/utils/format';
 
 interface MessageProps {
     chatId: number;
@@ -43,10 +44,21 @@ function MessageItem(props: MessageItemProps) {
     );
 
     return (
-        <div class="message">
-            <div class="message-author">{author()?.nickname ?? '...'}</div>
+        <div class={styles.message}>
+            <img
+                class={styles.avatar}
+                src="https://i.pinimg.com/1200x/b7/46/f2/b746f2fd5b61e160d5dfa13d0656e2d5.jpg"
+                alt="Avatar"
+            />
 
-            <div class="message-content">{props.message.content}</div>
+            <div class={styles.bubble}>
+                <span class={styles.author}>{author()?.nickname ?? '...'}</span>
+
+                <div class={styles.content}>
+                    {props.message.content}
+                    <time class={styles.time}>{formatTime(props.message.createdAt)}</time>
+                </div>
+            </div>
         </div>
     );
 }

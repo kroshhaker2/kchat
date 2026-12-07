@@ -1,4 +1,50 @@
 .message {
-    margin: 0.5rem;
-    background-color: rgb(109, 109, 109);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+.avatar {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: #52525b;
+}
+
+.bubble {
+    width: fit-content;
+    max-width: 35rem;
+    min-width: 5rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--color-surface);
+    border-radius: 0.75rem;
+}
+
+.content {
+    display: flow-root;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    font-weight: 400;
+    color: var(--color-text);
+}
+
+.time {
+    float: right;
+    transform: translateY(110%);
+    margin-left: 0.5rem;
+    font-size: 0.6875rem;
+    line-height: 1;
+    color: var(--color-text-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.author {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-accent);
 }

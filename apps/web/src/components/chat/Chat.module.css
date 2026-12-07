@@ -1,0 +1,31 @@
+.chat {
+    --composer-radius: 1.5rem;
+
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.headerArea {
+    background-color: #3d3d3d;
+    height: 3rem;
+    flex-shrink: 0;
+}
+
+.messagesArea {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow-y: auto;
+    margin-bottom: calc(-1 * var(--composer-radius));
+    padding: 2rem 1.5rem calc(2rem + var(--composer-radius));
+    gap: 1rem;
+}
+
+.composerArea {
+    position: relative;
+    flex-shrink: 0;
+    padding: 0rem 1.5rem 1rem;
+}

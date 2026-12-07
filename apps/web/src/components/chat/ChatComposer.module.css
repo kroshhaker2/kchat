@@ -1,6 +1,79 @@
-.chatComposer {
-    min-height: 4rem;
+.composer {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--spacing-sm);
+}
 
-    width: 100%;
-    background-color: #474747;
+.input {
+    flex: 1;
+    min-width: 0;
+    min-height: 3rem;
+    max-height: 10rem;
+    padding: 0.6875rem 1rem;
+
+    field-sizing: content;
+    resize: none;
+    overflow-y: auto;
+
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    caret-color: var(--color-accent);
+    border: 1px solid var(--color-border);
+    border-radius: var(--composer-radius);
+    color-scheme: dark;
+
+    font: inherit;
+    line-height: 1.5;
+    box-sizing: border-box;
+}
+
+.input:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+.input:focus-visible {
+    outline: 1px solid var(--color-border);
+}
+
+.input::placeholder {
+    color: var(--color-text-muted);
+}
+
+.input::selection {
+    background-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-surface));
+    color: var(--color-text);
+}
+
+.send {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+
+    background-color: var(--color-accent);
+    color: var(--color-background);
+    border: 1px solid transparent;
+    border-radius: 50%;
+    cursor: pointer;
+
+    transition: background-color 150ms ease;
+}
+
+.send:hover:not(:disabled) {
+    background-color: color-mix(in srgb, var(--color-accent), var(--color-text) 18%);
+}
+
+.send:active:not(:disabled) {
+    background-color: color-mix(in srgb, var(--color-accent), var(--color-background) 12%);
+}
+
+.send:disabled {
+    background-color: var(--color-surface);
+    color: var(--color-text-muted);
+    border-color: var(--color-border);
+    cursor: default;
 }

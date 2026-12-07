@@ -1,23 +1,24 @@
 :root {
-  color-scheme: dark;
+    --color-background: #101012;
+    --color-sidebar: #161618;
+    --color-surface: #202024;
+    --color-border: #2c2c31;
 
-  --bg: #0b0b0c;
-  --surface: #141416;
-  --surface-hover: #1c1c1f;
-  --border: #2b2b30;
+    --color-text: #f4f4f5;
+    --color-text-muted: #a1a1aa;
+    --color-accent: #72c6f5;
 
-  --text: #f5f5f5;
-  --text-muted: #a1a1aa;
-  --text-subtle: #71717a;
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
 
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
 
-  --container-width: 1120px;
+    --color-scrollbar: #3f3f46;
+    --color-scrollbar-hover: #52525b;
 
-  --font-sans: "Geist", sans-serif;
-  --font-mono: "Geist Mono", monospace;
-
-  --transition-fast: 150ms ease;
+    --font-family: 'Inter Variable', sans-serif;
 }
