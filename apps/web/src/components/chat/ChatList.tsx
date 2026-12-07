@@ -5,6 +5,7 @@ import { A } from '@solidjs/router';
 import { Chat, db } from '~/lib/db';
 
 import styles from './ChatList.module.css';
+import Avatar from '../ui/Avatar';
 
 export default function ChatList() {
     const [chats, setChats] = createSignal<Chat[]>([]);
@@ -30,11 +31,7 @@ export default function ChatList() {
                         activeClass={styles.active}
                         end
                     >
-                        <img
-                            class={styles.avatar}
-                            src="https://i.pinimg.com/1200x/b7/46/f2/b746f2fd5b61e160d5dfa13d0656e2d5.jpg"
-                            alt="Avatar"
-                        />
+                        <Avatar />
                         <div class={styles.content}>
                             <span class={styles.title}>{chat.title}</span>
                             <span class={styles.last}>Привет !!</span>

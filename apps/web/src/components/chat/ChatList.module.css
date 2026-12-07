@@ -1,12 +1,3 @@
-.avatar {
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: 50%;
-    object-fit: cover;
-    flex-shrink: 0;
-    background: #52525b;
-}
-
 .title {
     font-size: 0.875rem;
     font-weight: 600;
