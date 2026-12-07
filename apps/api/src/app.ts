@@ -13,11 +13,11 @@ import { env } from '#config/env.js';
 
 import { healthRoutes } from '#modules/health/health.routes.js';
 import { authRoutes } from '#modules/auth/auth.routes.js';
+import { chatsRoutes } from '#modules/chats/chats.routes.js';
 
 import { registerErrorHandler } from '#plugins/error-handler.js';
 import { prismaPlugin } from '#plugins/prisma.js';
 import { authenticationPlugin } from '#plugins/authentication.js';
-
 
 export async function buildApp() {
     const app = Fastify({
@@ -64,6 +64,7 @@ export async function buildApp() {
 
     await app.register(healthRoutes, { prefix: '/v1/health' });
     await app.register(authRoutes, { prefix: '/v1/auth' });
+    await app.register(chatsRoutes, { prefix: '/v1/chats' });
 
     return app;
 }

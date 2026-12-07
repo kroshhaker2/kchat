@@ -1,5 +1,5 @@
 import { createSignal } from 'solid-js';
-import { auth } from '~/lib/api/auth';
+import { auth } from '~/lib/api/auth.api';
 
 export default function Register() {
     const [loading, setLoading] = createSignal(false);

@@ -1,5 +1,5 @@
 import { createSignal } from 'solid-js';
-import './ChatComposer.css';
+import styles from './ChatComposer.module.css';
 
 export default function ChatComposer() {
     const [message, setMessage] = createSignal('');
@@ -19,7 +19,7 @@ export default function ChatComposer() {
     };
 
     return (
-        <div class="chat-composer">
+        <div class={styles.chatComposer}>
             <textarea
                 value={message()}
                 onInput={(e) => setMessage(e.currentTarget.value)}

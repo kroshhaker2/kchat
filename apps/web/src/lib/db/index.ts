@@ -1,15 +1,15 @@
 import Dexie, { type EntityTable } from 'dexie';
 
 export interface Chat {
-    id: string;
+    id: number;
     title: string;
     lastMessageAt: number;
 }
 
 export interface Message {
-    id: string;
-    chatId: string;
-    authorId: string;
+    id: number;
+    chatId: number;
+    authorId: number;
     content: string;
     createdAt: number;
     status: 'pending' | 'sent' | 'failed';

@@ -16,10 +16,14 @@
 ## nickname
 - min: 1
 - max: 32
-- characters: all
 - trim
 
 ## password
 - min: 12
 - max: 128
-- characters: all
+
+## chat
+### title
+- trim
+- min: 1
+- max: 100

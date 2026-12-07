@@ -52,19 +52,21 @@ model Session {
 }
 
 model Chat {
-  id           String @id @default(uuid(7)) @db.Uuid
-  publicId     Int    @unique @default(autoincrement())
+  id            String @id @default(uuid(7)) @db.Uuid
+  publicId      Int    @unique @default(autoincrement())
 
-  name         String
+  title         String
 
-  members      User[]
-  messages     Message[]
+  members       User[]
+  messages      Message[]
 
-  ownerId      String @db.Uuid
-  owner        User   @relation("ChatOwner", fields: [ownerId], references: [id])
+  ownerId       String @db.Uuid
+  owner         User   @relation("ChatOwner", fields: [ownerId], references: [id])
 
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  lastMessageAt DateTime?
+
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
 }
 
 model Message {

@@ -1,10 +1,10 @@
 import { createEffect, createSignal, For, onCleanup } from 'solid-js';
-import './Messages.css';
+import './Messages.module.css';
 import { liveQuery } from 'dexie';
 import { db, Message } from '~/lib/db';
 
 interface MessageProps {
-    chatId: string;
+    chatId: number;
 }
 
 export default function Messages(props: MessageProps) {
