@@ -80,24 +80,32 @@ export const authRoutes: FastifyPluginCallbackZod = (app, _options, done) => {
         },
     );
 
-    app.post('/logout', async (request, reply) => {
-        const token = getSessionToken(request);
+    app.post(
+        '/logout',
+        {
+            schema: {
+                tags: ['auth'],
+            },
+        },
+        async (request, reply) => {
+            const token = getSessionToken(request);
 
-        if (token) {
-            await authService.logout(token.token);
-        }
+            if (token) {
+                await authService.logout(token.token);
+            }
 
-        if (token?.type === 'cookie') {
-            reply.clearCookie('session', {
-                httpOnly: true,
-                secure: env.NODE_ENV === 'production',
-                sameSite: 'lax',
-                path: '/',
-            });
-        }
+            if (token?.type === 'cookie') {
+                reply.clearCookie('session', {
+                    httpOnly: true,
+                    secure: env.NODE_ENV === 'production',
+                    sameSite: 'lax',
+                    path: '/',
+                });
+            }
 
-        return reply.code(204).send();
-    });
+            return reply.code(204).send();
+        },
+    );
 
     app.get(
         '/me',

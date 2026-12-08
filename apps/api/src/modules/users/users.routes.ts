@@ -41,6 +41,7 @@ export const usersRoutes: FastifyPluginCallbackZod = (app, _options, done) => {
         '/',
         {
             schema: {
+                tags: ['users'],
                 response: {
                     200: usersResponseSchema,
                 },
