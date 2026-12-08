@@ -11,4 +11,8 @@ export const chatsService = {
 
         await db.chats.bulkPut(chats);
     },
+
+    async addMember(chatId: number, userId: number) {
+        await chatsApi.addMember(chatId, userId);
+    },
 };

@@ -14,6 +14,16 @@ export const chatResponseSchema = z.object({
     chat: chatSchema,
 });
 
+export const nullResponseSchema = z.null();
+
 export const createChatRequestSchema = z.strictObject({
     title: z.string().trim().min(1).max(100),
+});
+
+export const addMemberRequestSchema = z.object({
+    userId: z.number().int(),
+});
+
+export const addMemberParamsSchema = z.object({
+    chatId: z.coerce.number().int().positive(),
 });

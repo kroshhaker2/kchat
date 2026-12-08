@@ -1,5 +1,10 @@
 import type { FastifyPluginCallbackZod } from 'fastify-type-provider-zod';
-import { userIdParamsSchema, userResponseSchema } from './users.schemas.js';
+import {
+    searchUserQuerySchema,
+    userIdParamsSchema,
+    userResponseSchema,
+    usersResponseSchema,
+} from './users.schemas.js';
 import { createUsersService } from './users.service.js';
 
 export const usersRoutes: FastifyPluginCallbackZod = (app, _options, done) => {
@@ -28,6 +33,32 @@ export const usersRoutes: FastifyPluginCallbackZod = (app, _options, done) => {
                     nickname: user.nickname,
                     avatarUrl: null,
                 },
+            });
+        },
+    );
+
+    app.get(
+        '/',
+        {
+            schema: {
+                response: {
+                    200: usersResponseSchema,
+                },
+                querystring: searchUserQuerySchema,
+            },
+        },
+        async (request, reply) => {
+            const { search } = request.query;
+
+            const users = await usersService.search(search);
+
+            return reply.code(200).send({
+                users: users.map((user) => ({
+                    id: user.publicId,
+                    username: user.username,
+                    nickname: user.nickname,
+                    avatarUrl: null,
+                })),
             });
         },
     );

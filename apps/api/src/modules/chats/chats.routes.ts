@@ -1,9 +1,12 @@
 import type { FastifyPluginCallbackZod } from 'fastify-type-provider-zod';
 
 import {
+    addMemberParamsSchema,
+    addMemberRequestSchema,
     chatResponseSchema,
     chatsResponseSchema,
     createChatRequestSchema,
+    nullResponseSchema,
 } from './chats.schemas.js';
 import { createChatsService } from './chats.service.js';
 
@@ -64,6 +67,32 @@ export const chatsRoutes: FastifyPluginCallbackZod = (app, _options, done) => {
                     lastMessageAt: chat.lastMessageAt?.getTime() ?? null,
                 },
             });
+        },
+    );
+
+    app.post(
+        '/:chatId/members',
+        {
+            schema: {
+                tags: ['chats'],
+                response: {
+                    204: nullResponseSchema,
+                },
+                params: addMemberParamsSchema,
+                body: addMemberRequestSchema,
+            },
+        },
+        async (request, reply) => {
+            await app.authenticate(request);
+
+            const user = request.user!;
+
+            const { chatId } = request.params;
+            const { userId } = request.body;
+
+            await chatsService.addMember(chatId, userId, user.id);
+
+            return reply.code(204);
         },
     );
 

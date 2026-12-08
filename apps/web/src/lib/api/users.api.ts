@@ -13,4 +13,21 @@ export const usersApi = {
 
         return response.json();
     },
+
+    async search(query: string) {
+        const params = new URLSearchParams({
+            search: query,
+        });
+
+        const response = await fetch(`${API_URL}/v1/users?${params}`);
+
+        if (!response.ok) {
+            const body = await response.json().catch(() => null);
+            const message = body?.error?.message;
+
+            throw new Error(typeof message === 'string' ? message : 'Не удалось выполнить запрос');
+        }
+
+        return response.json();
+    },
 };

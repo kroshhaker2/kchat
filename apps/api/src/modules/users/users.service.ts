@@ -15,5 +15,22 @@ export function createUsersService(prisma: PrismaClient) {
 
             return user;
         },
+        async search(query: string): Promise<User[]> {
+            const users = await prisma.user.findMany({
+                where: {
+                    // TODO: Сделать исключение для того кто ищет
+                    username: {
+                        contains: query,
+                        mode: 'insensitive',
+                    },
+                },
+                orderBy: {
+                    username: 'asc',
+                },
+                take: 15,
+            });
+
+            return users;
+        },
     };
 }
