@@ -11,6 +11,8 @@ const envSchema = z.object({
 
     DATABASE_CONNECTION_TIMEOUT_MS: z.coerce.number().int().positive().default(5000),
 
+    SWAGGER_UI_ENABLED: z.stringbool().default(false),
+
     CORS_ORIGINS: z.string().transform((value) =>
         value
             .split(',')

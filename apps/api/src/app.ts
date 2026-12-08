@@ -3,6 +3,7 @@ import Fastify from 'fastify';
 import cookie from '@fastify/cookie';
 import cors from '@fastify/cors';
 import swagger from '@fastify/swagger';
+import fastifySwaggerUi from '@fastify/swagger-ui';
 import {
     jsonSchemaTransform,
     serializerCompiler,
@@ -57,9 +58,24 @@ export async function buildApp() {
                 title: 'Fastify Auth API',
                 version: '0.1.0',
             },
+            components: {
+                securitySchemes: {
+                    sessionCookie: {
+                        type: 'apiKey',
+                        in: 'cookie',
+                        name: 'session',
+                    },
+                    sessionBearer: {
+                        type: 'http',
+                        scheme: 'bearer',
+                    },
+                },
+            },
         },
         transform: jsonSchemaTransform,
     });
+
+    if (env.SWAGGER_UI_ENABLED) await app.register(fastifySwaggerUi, { routePrefix: '/docs' });
 
     await app.register(prismaPlugin);
     await app.register(authenticationPlugin);
