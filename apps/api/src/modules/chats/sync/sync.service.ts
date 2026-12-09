@@ -8,7 +8,7 @@ export function createSyncService(prisma: PrismaClient) {
     const chatsService = createChatsService(prisma);
 
     return {
-        async sync(chatId: string, userId: string, clientVersion: number): Promise<Sync> {
+        async sync(chatId: string, userId: string, clientVersion?: number): Promise<Sync> {
             const chat = await chatsService.getById(chatId, userId);
 
             const version = Number(chat.version);
@@ -19,9 +19,7 @@ export function createSyncService(prisma: PrismaClient) {
                     version,
                 };
 
-            const delta = version - clientVersion;
-
-            if (delta > MAX_DELTA) {
+            if (clientVersion === undefined || version - clientVersion > MAX_DELTA) {
                 const messages = await prisma.message.findMany({
                     where: {
                         chatId: chat.id,
@@ -66,7 +64,7 @@ export function createSyncService(prisma: PrismaClient) {
             for (const change of changes.values()) {
                 if (change.operation === 'UPSERT') {
                     if (change.entityType === 'MESSAGE') {
-
+                        upsertIds.messages.push(change.chatId);
                     }
                 } else {
                     if (change.entityType === 'MESSAGE') {
@@ -75,12 +73,23 @@ export function createSyncService(prisma: PrismaClient) {
                 }
             }
 
-
+            const messages = await prisma.message.findMany({
+                where: {
+                    chatId: chat.id,
+                    id: {
+                        in: upsertIds.messages,
+                    },
+                },
+            });
 
             return {
                 mode: 'delta',
                 upsert: {
-                    messages: ,
+                    messages: messages.map((message) => ({
+                        ...message,
+                        editedAt: message.editedAt?.getTime() ?? null,
+                        createdAt: message.createdAt?.getTime(),
+                    })),
                 },
                 delete: deleteIds,
                 version,

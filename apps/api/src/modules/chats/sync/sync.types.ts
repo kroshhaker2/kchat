@@ -3,12 +3,12 @@ import type { syncResponseSchema } from './sync.schemas.js';
 
 export type Sync = z.infer<typeof syncResponseSchema>;
 
-export type EntitiesIds<T> = {
-    messages: Array<T>;
+export type EntitiesIds = {
+    messages: Array<string>;
 };
 
 export const EntitiesIds = {
-    create<T>(): EntitiesIds<T> {
+    create(): EntitiesIds {
         return {
             messages: [],
         };
