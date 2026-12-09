@@ -2,13 +2,6 @@ import { z } from 'zod';
 
 import { messageSchema } from '../messages/messages.schemas.js';
 import { versionSchema } from '#shared/schemas/versions.schemas.js';
-import { unixTimestampMsSchema } from '#shared/schemas/timestamps.schemas.js';
-
-export const chatSchema = z.object({
-    id: z.uuidv7(),
-    title: z.string(),
-    lastMessageAt: unixTimestampMsSchema.nullable(),
-});
 
 export const snapshotSchema = z.object({
     mode: z.literal('snapshot'),
@@ -42,4 +35,8 @@ export const syncResponseSchema = z.discriminatedUnion('mode', [
 
 export const syncParamsSchema = z.object({
     chatId: z.uuidv7(),
+});
+
+export const syncQuerySchema = z.object({
+    sinceVersion: z.string().regex(/^\d+$/).transform(Number).pipe(versionSchema).optional(),
 });

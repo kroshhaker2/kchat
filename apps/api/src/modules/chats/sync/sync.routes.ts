@@ -1,7 +1,10 @@
 import type { FastifyPluginCallbackZod } from 'fastify-type-provider-zod';
-import { syncParamsSchema, syncResponseSchema } from './sync.schemas.js';
+import { syncParamsSchema, syncQuerySchema, syncResponseSchema } from './sync.schemas.js';
+import { createSyncService } from './sync.service.js';
 
 export const syncRoutes: FastifyPluginCallbackZod = (app, _options, done) => {
+    const syncService = createSyncService(app.prisma);
+
     app.get(
         '/:chatId/sync',
         {
@@ -11,6 +14,7 @@ export const syncRoutes: FastifyPluginCallbackZod = (app, _options, done) => {
                     200: syncResponseSchema,
                 },
                 params: syncParamsSchema,
+                querystring: syncQuerySchema,
             },
         },
         async (request, reply) => {
@@ -19,11 +23,11 @@ export const syncRoutes: FastifyPluginCallbackZod = (app, _options, done) => {
             const user = request.user!;
 
             const { chatId } = request.params;
-            const { userId } = request.body;
+            const { sinceVersion } = request.query;
 
-            const sync =
+            const sync = await syncService.sync(chatId, user.id, sinceVersion);
 
-            return reply.code(200);
+            return reply.code(200).send(sync);
         },
     );
 
