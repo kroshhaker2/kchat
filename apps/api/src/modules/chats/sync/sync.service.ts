@@ -1,6 +1,6 @@
 import type { PrismaClient } from '#prisma/client.js';
 import { createChatsService } from '../chats.service.js';
-import { Entities, EntitiesIds, type Sync } from './sync.types.js';
+import { EntitiesIds, type Sync } from './sync.types.js';
 
 const MAX_DELTA = 100;
 
@@ -8,8 +8,8 @@ export function createSyncService(prisma: PrismaClient) {
     const chatsService = createChatsService(prisma);
 
     return {
-        async sync(chatPublicId: number, userId: string, clientVersion: number): Promise<Sync> {
-            const chat = await chatsService.getByPublicId(chatPublicId, userId);
+        async sync(chatId: string, userId: string, clientVersion: number): Promise<Sync> {
+            const chat = await chatsService.getById(chatId, userId);
 
             const version = Number(chat.version);
 
@@ -26,13 +26,6 @@ export function createSyncService(prisma: PrismaClient) {
                     where: {
                         chatId: chat.id,
                     },
-                    include: {
-                        author: {
-                            select: {
-                                publicId: true,
-                            },
-                        },
-                    },
                     orderBy: {
                         createdAt: 'desc',
                     },
@@ -42,9 +35,9 @@ export function createSyncService(prisma: PrismaClient) {
                 return {
                     mode: 'snapshot',
                     messages: messages.map((message) => ({
-                        id: message.publicId,
+                        id: message.id,
                         content: message.content,
-                        authorId: message.author.publicId,
+                        authorId: message.authorId,
                         editedAt: message.editedAt?.getTime() ?? null,
                         createdAt: message.createdAt.getTime(),
                     })),

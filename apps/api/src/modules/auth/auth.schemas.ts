@@ -8,7 +8,7 @@ export const authTokenResponseSchema = z.object({
 export const authCookieResponseSchema = z.null();
 
 export const meResponseSchema = z.object({
-    id: z.string(),
+    id: z.uuidv7(),
     username: z.string(),
     nickname: z.string(),
 });

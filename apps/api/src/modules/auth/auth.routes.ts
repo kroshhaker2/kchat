@@ -123,7 +123,7 @@ export const authRoutes: FastifyPluginCallbackZod = (app, _options, done) => {
             const user = request.user!;
 
             return reply.code(200).send({
-                id: user.publicId.toString(),
+                id: user.id,
                 username: user.username,
                 nickname: user.nickname,
             });

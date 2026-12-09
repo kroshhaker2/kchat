@@ -22,10 +22,10 @@ export function createChatsService(prisma: PrismaClient) {
             return chats;
         },
 
-        async getByPublicId(publicId: number, userId: string): Promise<Chat> {
+        async getById(chatId: string, userId: string): Promise<Chat> {
             const chat = await prisma.chat.findFirst({
                 where: {
-                    publicId,
+                    id: chatId,
                     members: {
                         some: { id: userId },
                     },
@@ -53,14 +53,10 @@ export function createChatsService(prisma: PrismaClient) {
             return chat;
         },
 
-        async addMember(
-            chatPublicId: number,
-            userPublicId: number,
-            currentUserId: string,
-        ): Promise<void> {
+        async addMember(chatId: string, userId: string, currentUserId: string): Promise<void> {
             const chat = await prisma.chat.findFirst({
                 where: {
-                    publicId: chatPublicId,
+                    id: chatId,
                     ownerId: currentUserId,
                 },
                 select: {
@@ -74,7 +70,7 @@ export function createChatsService(prisma: PrismaClient) {
 
             const user = await prisma.user.findUnique({
                 where: {
-                    publicId: userPublicId,
+                    id: userId,
                 },
                 select: {
                     id: true,

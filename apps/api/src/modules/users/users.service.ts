@@ -4,10 +4,10 @@ import { USERS_ERRORS } from './users.errors.js';
 
 export function createUsersService(prisma: PrismaClient) {
     return {
-        async getByPublicId(userPublicId: number): Promise<User> {
+        async getByPublicId(id: string): Promise<User> {
             const user = await prisma.user.findFirst({
                 where: {
-                    publicId: userPublicId,
+                    id,
                 },
             });
 
@@ -15,6 +15,7 @@ export function createUsersService(prisma: PrismaClient) {
 
             return user;
         },
+
         async search(query: string): Promise<User[]> {
             const users = await prisma.user.findMany({
                 where: {

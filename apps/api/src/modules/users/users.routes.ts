@@ -22,13 +22,13 @@ export const usersRoutes: FastifyPluginCallbackZod = (app, _options, done) => {
             },
         },
         async (request, reply) => {
-            const { userId: userPublicId } = request.params;
+            const { userId } = request.params;
 
-            const user = await usersService.getByPublicId(userPublicId);
+            const user = await usersService.getByPublicId(userId);
 
             return reply.code(200).send({
                 user: {
-                    id: user.publicId,
+                    id: user.id,
                     username: user.username,
                     nickname: user.nickname,
                     avatarUrl: null,
@@ -55,7 +55,7 @@ export const usersRoutes: FastifyPluginCallbackZod = (app, _options, done) => {
 
             return reply.code(200).send({
                 users: users.map((user) => ({
-                    id: user.publicId,
+                    id: user.id,
                     username: user.username,
                     nickname: user.nickname,
                     avatarUrl: null,

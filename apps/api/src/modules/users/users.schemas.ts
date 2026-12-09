@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 export const userSchema = z.object({
-    id: z.number().int(),
+    id: z.uuidv7(),
     username: z.string(),
     nickname: z.string(),
     avatarUrl: z.url().nullable(),
@@ -16,7 +16,7 @@ export const usersResponseSchema = z.object({
 });
 
 export const userIdParamsSchema = z.object({
-    userId: z.coerce.number().int().positive(),
+    userId: z.uuidv7(),
 });
 
 export const searchUserQuerySchema = z.object({

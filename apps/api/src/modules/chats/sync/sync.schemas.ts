@@ -2,12 +2,12 @@ import { z } from 'zod';
 
 import { messageSchema } from '../messages/messages.schemas.js';
 import { versionSchema } from '#shared/schemas/versions.schemas.js';
-import { publicIdSchema } from '#shared/schemas/ids.schemas.js';
+import { unixTimestampMsSchema } from '#shared/schemas/timestamps.schemas.js';
 
 export const chatSchema = z.object({
-    id: z.number().int(),
+    id: z.uuidv7(),
     title: z.string(),
-    lastMessageAt: z.number().int().nonnegative().nullable(),
+    lastMessageAt: unixTimestampMsSchema.nullable(),
 });
 
 export const snapshotSchema = z.object({
@@ -25,7 +25,7 @@ export const deltaSchema = z.object({
     }),
 
     delete: z.object({
-        messages: z.array(publicIdSchema),
+        messages: z.array(z.uuidv7()),
     }),
 });
 
@@ -41,5 +41,5 @@ export const syncResponseSchema = z.discriminatedUnion('mode', [
 ]);
 
 export const syncParamsSchema = z.object({
-    chatId: z.coerce.number().int().positive(),
+    chatId: z.uuidv7(),
 });
