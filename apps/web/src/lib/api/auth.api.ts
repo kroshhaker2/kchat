@@ -1,3 +1,5 @@
+import { meResponseSchema } from '@site/shared';
+
 const API_URL = 'http://localhost:3001';
 
 const sessionType = 'cookie';
@@ -19,8 +21,6 @@ export const auth = {
 
             throw new Error(typeof message === 'string' ? message : 'Не удалось выполнить запрос');
         }
-
-        return;
     },
 
     async register(username: string, nickname: string, password: string) {
@@ -39,8 +39,6 @@ export const auth = {
 
             throw new Error(typeof message === 'string' ? message : 'Не удалось выполнить запрос');
         }
-
-        return;
     },
 
     async logout() {
@@ -59,6 +57,6 @@ export const auth = {
             return null;
         }
 
-        return response.json();
+        return meResponseSchema.parse(response.json());
     },
 };

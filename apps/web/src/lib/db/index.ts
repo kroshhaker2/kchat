@@ -1,25 +1,26 @@
 import Dexie, { type EntityTable } from 'dexie';
 
 export interface Chat {
-    id: number;
+    id: string;
     title: string;
-    lastMessageAt: number;
+    lastActivityAt: number;
 }
 
 export interface Message {
-    id: number;
-    chatId: number;
-    authorId: number;
+    id: string;
+    chatId: string;
+    authorId: string;
     content: string;
     createdAt: number;
+    editedAt: number | null;
     status: 'pending' | 'sent' | 'failed';
 }
 
 export interface User {
-    id: number;
+    id: string;
     nickname: string;
     username: string;
-    avatarUrl: string;
+    avatarUrl: string | null;
 }
 
 class ChatDatabase extends Dexie {
@@ -30,7 +31,7 @@ class ChatDatabase extends Dexie {
     constructor() {
         super('ChatDatabase');
 
-        this.version(2).stores({
+        this.version(3).stores({
             chats: 'id, lastMessageAt',
             messages: 'id, chatId, authorId, createdAt, [chatId+createdAt]',
             users: 'id',

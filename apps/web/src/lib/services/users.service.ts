@@ -1,9 +1,8 @@
 import { usersApi } from '../api/users.api';
-import { db } from '../db';
-import { User } from '../types/users.types';
+import { db, User } from '../db';
 
 export const usersService = {
-    async getById(userId: number): Promise<User> {
+    async getById(userId: string): Promise<User> {
         const cached = await db.users.get(userId);
 
         if (cached) {

@@ -1,16 +1,5 @@
 import type { FastifyPluginCallbackZod } from 'fastify-type-provider-zod';
-import { z } from 'zod';
-
-const livenessResponseSchema = z.object({
-    status: z.literal('ok'),
-});
-
-const readinessResponseSchema = z.object({
-    status: z.enum(['ready', 'not_ready']),
-    checks: z.object({
-        database: z.enum(['up', 'down']),
-    }),
-});
+import { livenessResponseSchema, readinessResponseSchema } from '@site/shared';
 
 export const healthRoutes: FastifyPluginCallbackZod = (app, _options, done) => {
     for (const path of ['/', '/live']) {

@@ -4,12 +4,12 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "dev": "tsx watch --env-file-if-exists=.env src/server.ts",
-        "build": "tsc -p tsconfig.json",
+        "dev": "tsx watch --conditions=development --include '../../packages/shared/src/**/*.ts' --env-file-if-exists=.env src/server.ts",
+        "build": "tsc -p ../../packages/shared && tsc -p tsconfig.json",
         "start": "node --env-file-if-exists=.env dist/server.js",
-        "typecheck": "tsc -p tsconfig.json --noEmit",
-        "test": "node --env-file-if-exists=.env --import tsx --test \"test/**/*.test.ts\"",
-        "test:watch": "node --env-file-if-exists=.env --import tsx --test --watch \"test/**/*.test.ts\""
+        "typecheck": "tsc -p ../../packages/shared && tsc -p tsconfig.json --noEmit",
+        "test": "node --conditions=development --env-file-if-exists=.env --import tsx --test \"test/**/*.test.ts\"",
+        "test:watch": "node --conditions=development --env-file-if-exists=.env --import tsx --test --watch \"test/**/*.test.ts\""
     },
     "imports": {
         "#config/*": "./dist/config/*",
@@ -38,6 +38,7 @@
         "@fastify/swagger-ui": "^5.2.6",
         "@prisma/adapter-pg": "^7.10.1",
         "@prisma/client": "7.9.1",
+        "@site/shared": "workspace:*",
         "argon2": "^0.45.2",
         "fastify": "^5.12.7",
         "fastify-plugin": "^6.0.1",

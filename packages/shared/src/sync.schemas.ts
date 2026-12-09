@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
-import { messageSchema } from '../messages/messages.schemas.js';
-import { versionSchema } from '#shared/schemas/versions.schemas.js';
+import { messageSchema } from './messages.schemas.js';
+import { versionSchema } from './versions.schemas.js';
 
 export const snapshotSchema = z.object({
     mode: z.literal('snapshot'),
@@ -32,6 +32,8 @@ export const syncResponseSchema = z.discriminatedUnion('mode', [
     deltaSchema,
     noopSchema,
 ]);
+
+export type Sync = z.infer<typeof syncResponseSchema>;
 
 export const syncParamsSchema = z.object({
     chatId: z.uuidv7(),

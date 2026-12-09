@@ -7,7 +7,7 @@ import {
     chatsResponseSchema,
     createChatRequestSchema,
     nullResponseSchema,
-} from './chats.schemas.js';
+} from '@site/shared';
 import { createChatsService } from './chats.service.js';
 
 import { messagesRoutes } from './messages/messages.routes.js';
@@ -37,7 +37,7 @@ export const chatsRoutes: FastifyPluginCallbackZod = (app, _options, done) => {
                 chats: chats.map((chat) => ({
                     id: chat.id,
                     title: chat.title,
-                    lastMessageAt: chat.lastMessageAt?.getTime() ?? null,
+                    lastActivityAt: chat.lastActivityAt.getTime(),
                 })),
             });
         },
@@ -67,7 +67,7 @@ export const chatsRoutes: FastifyPluginCallbackZod = (app, _options, done) => {
                 chat: {
                     id: chat.id,
                     title: chat.title,
-                    lastMessageAt: chat.lastMessageAt?.getTime() ?? null,
+                    lastActivityAt: chat.lastActivityAt.getTime(),
                 },
             });
         },

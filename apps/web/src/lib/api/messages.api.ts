@@ -1,7 +1,9 @@
+import { messageResponseSchema, messagesResponseSchema } from '@site/shared';
+
 const API_URL = 'http://localhost:3001';
 
 export const messagesApi = {
-    async getMany(chatId: number) {
+    async getMany(chatId: string) {
         const response = await fetch(`${API_URL}/v1/chats/${chatId}/messages`, {
             credentials: 'include',
         });
@@ -13,10 +15,10 @@ export const messagesApi = {
             throw new Error(typeof message === 'string' ? message : 'Не удалось выполнить запрос');
         }
 
-        return response.json();
+        return messagesResponseSchema.parse(response.json());
     },
 
-    async create(chatId: number, content: string) {
+    async create(chatId: string, content: string) {
         const response = await fetch(`${API_URL}/v1/chats/${chatId}/messages`, {
             method: 'POST',
             headers: {
@@ -33,6 +35,6 @@ export const messagesApi = {
             throw new Error(typeof message === 'string' ? message : 'Не удалось выполнить запрос');
         }
 
-        return response.json();
+        return messageResponseSchema.parse(response.json());
     },
 };

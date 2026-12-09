@@ -1,8 +1,10 @@
 import { z } from 'zod';
 
+import { unixTimestampMsSchema } from './timestamps.schemas.js';
+
 export const authTokenResponseSchema = z.object({
     token: z.string(),
-    expiresAt: z.date(),
+    expiresAt: unixTimestampMsSchema,
 });
 
 export const authCookieResponseSchema = z.null();

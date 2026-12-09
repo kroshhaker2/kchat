@@ -13,13 +13,13 @@ export function createSessionsService(prisma: PrismaDb) {
 
             const tokenHash = hashToken(token);
 
-            const expiresAt = new Date(Date.now() + 3600000 * 24 * 30);
+            const expiresAt = Date.now() + 3600000 * 24 * 30;
 
             await prisma.session.create({
                 data: {
                     tokenHash,
                     userId: userId,
-                    expiresAt,
+                    expiresAt: new Date(expiresAt),
                 },
             });
 

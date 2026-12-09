@@ -1,6 +1,7 @@
-import { unixTimestampMsSchema } from '#shared/schemas/timestamps.schemas.js';
-import { versionSchema } from '#shared/schemas/versions.schemas.js';
 import { z } from 'zod';
+
+import { unixTimestampMsSchema } from './timestamps.schemas.js';
+import { versionSchema } from './versions.schemas.js';
 
 export const messageSchema = z.object({
     id: z.uuidv7(),

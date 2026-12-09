@@ -1,6 +1,7 @@
+import type { Sync } from '@site/shared';
 import type { PrismaClient } from '#prisma/client.js';
 import { createChatsService } from '../chats.service.js';
-import { EntitiesIds, type Sync } from './sync.types.js';
+import { EntitiesIds } from './sync.types.js';
 
 const MAX_DELTA = 100;
 

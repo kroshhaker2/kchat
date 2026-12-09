@@ -5,7 +5,7 @@ import {
     createMessageRequestSchema,
     messageResponseSchema,
     messagesResponseSchema,
-} from './messages.schemas.js';
+} from '@site/shared';
 import { createMessagesService } from './messages.service.js';
 
 export const messagesRoutes: FastifyPluginCallbackZod = (app, _options, done) => {

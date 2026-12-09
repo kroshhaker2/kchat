@@ -4,7 +4,7 @@ import {
     userIdParamsSchema,
     userResponseSchema,
     usersResponseSchema,
-} from './users.schemas.js';
+} from '@site/shared';
 import { createUsersService } from './users.service.js';
 
 export const usersRoutes: FastifyPluginCallbackZod = (app, _options, done) => {

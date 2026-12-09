@@ -1,5 +1,5 @@
 import type { FastifyPluginCallbackZod } from 'fastify-type-provider-zod';
-import { syncParamsSchema, syncQuerySchema, syncResponseSchema } from './sync.schemas.js';
+import { syncParamsSchema, syncQuerySchema, syncResponseSchema } from '@site/shared';
 import { createSyncService } from './sync.service.js';
 
 export const syncRoutes: FastifyPluginCallbackZod = (app, _options, done) => {

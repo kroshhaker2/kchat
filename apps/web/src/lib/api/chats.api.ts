@@ -1,3 +1,5 @@
+import { chatResponseSchema, chatsResponseSchema } from '@site/shared';
+
 const API_URL = 'http://localhost:3001';
 
 export const chatsApi = {
@@ -13,7 +15,7 @@ export const chatsApi = {
             throw new Error(typeof message === 'string' ? message : 'Не удалось выполнить запрос');
         }
 
-        return response.json();
+        return chatsResponseSchema.parse(response.json());
     },
 
     async create(title: string) {
@@ -33,7 +35,7 @@ export const chatsApi = {
             throw new Error(typeof message === 'string' ? message : 'Не удалось выполнить запрос');
         }
 
-        return response.json();
+        return chatResponseSchema.parse(response.json());
     },
 
     async addMember(chatId: number, userId: number) {
@@ -52,7 +54,5 @@ export const chatsApi = {
 
             throw new Error(typeof message === 'string' ? message : 'Не удалось выполнить запрос');
         }
-
-        return;
     },
 };

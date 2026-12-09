@@ -1,7 +1,9 @@
+import { userResponseSchema, usersResponseSchema } from '@site/shared';
+
 const API_URL = 'http://localhost:3001';
 
 export const usersApi = {
-    async getById(userId: number) {
+    async getById(userId: string) {
         const response = await fetch(`${API_URL}/v1/users/${userId}`);
 
         if (!response.ok) {
@@ -11,7 +13,7 @@ export const usersApi = {
             throw new Error(typeof message === 'string' ? message : 'Не удалось выполнить запрос');
         }
 
-        return response.json();
+        return userResponseSchema.parse(response.json());
     },
 
     async search(query: string) {
@@ -28,6 +30,6 @@ export const usersApi = {
             throw new Error(typeof message === 'string' ? message : 'Не удалось выполнить запрос');
         }
 
-        return response.json();
+        return usersResponseSchema.parse(response.json());
     },
 };

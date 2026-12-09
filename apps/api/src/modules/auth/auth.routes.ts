@@ -6,7 +6,7 @@ import {
     loginRequestSchema,
     meResponseSchema,
     registerRequestSchema,
-} from './auth.schemas.js';
+} from '@site/shared';
 import { createAuthService } from './auth.service.js';
 import { env } from '#config/env.js';
 import { getSessionToken } from '#modules/sessions/sessions.utils.js';
@@ -32,7 +32,10 @@ export const authRoutes: FastifyPluginCallbackZod = (app, _options, done) => {
             const session = await authService.login(data);
 
             if (data.sessionType === 'bearer') {
-                return reply.code(200).send(session);
+                return reply.code(200).send({
+                    token: session.token,
+                    expiresAt: session.expiresAt,
+                });
             }
 
             reply.setCookie('session', session.token, {
@@ -40,7 +43,7 @@ export const authRoutes: FastifyPluginCallbackZod = (app, _options, done) => {
                 secure: env.NODE_ENV === 'production',
                 sameSite: 'lax',
                 path: '/',
-                expires: session.expiresAt,
+                expires: new Date(session.expiresAt),
             });
 
             return reply.code(204).send(null);
@@ -65,7 +68,10 @@ export const authRoutes: FastifyPluginCallbackZod = (app, _options, done) => {
             const session = await authService.register(data);
 
             if (data.sessionType === 'bearer') {
-                return reply.code(200).send(session);
+                return reply.code(200).send({
+                    token: session.token,
+                    expiresAt: session.expiresAt,
+                });
             }
 
             reply.setCookie('session', session.token, {
@@ -73,7 +79,7 @@ export const authRoutes: FastifyPluginCallbackZod = (app, _options, done) => {
                 secure: env.NODE_ENV === 'production',
                 sameSite: 'lax',
                 path: '/',
-                expires: session.expiresAt,
+                expires: new Date(session.expiresAt),
             });
 
             return reply.code(204).send(null);
