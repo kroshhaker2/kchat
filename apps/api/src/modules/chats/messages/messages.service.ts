@@ -7,7 +7,14 @@ export function createMessagesService(prisma: PrismaClient) {
     const chatsService = createChatsService(prisma);
 
     return {
-        async getMany(chatPublicId: number, userId: string): Promise<MessageWithAuthor[]> {
+        async getMany(
+            chatPublicId: number,
+            userId: string,
+        ): Promise<{
+            messages: MessageWithAuthor[];
+            hasMore: boolean;
+            version: number;
+        }> {
             const chat = await chatsService.getByPublicId(chatPublicId, userId);
 
             const messages = await prisma.message.findMany({
@@ -26,7 +33,11 @@ export function createMessagesService(prisma: PrismaClient) {
                 },
             });
 
-            return messages;
+            return {
+                messages,
+                hasMore: false, // TODO
+                version: Number(chat.version), // Не должно в нормальных условиях быть больше Number.MAX_SAFE_INTEGER
+            };
         },
 
         async create(

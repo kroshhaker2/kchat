@@ -10,6 +10,9 @@ import {
 } from './chats.schemas.js';
 import { createChatsService } from './chats.service.js';
 
+import { messagesRoutes } from './messages/messages.routes.js';
+import { syncRoutes } from './sync/sync.routes.js';
+
 export const chatsRoutes: FastifyPluginCallbackZod = (app, _options, done) => {
     const chatsService = createChatsService(app.prisma);
 
@@ -95,6 +98,9 @@ export const chatsRoutes: FastifyPluginCallbackZod = (app, _options, done) => {
             return reply.code(204);
         },
     );
+
+    app.register(messagesRoutes);
+    app.register(syncRoutes);
 
     done();
 };

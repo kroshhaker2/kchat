@@ -29,17 +29,22 @@ export const messagesRoutes: FastifyPluginCallbackZod = (app, _options, done) =>
 
             const { chatId: chatPublicId } = request.params;
 
-            const messages = await messagesService.getMany(chatPublicId, user.id);
+            const { messages, hasMore, version } = await messagesService.getMany(
+                chatPublicId,
+                user.id,
+            );
 
             return reply.code(200).send({
                 chatId: chatPublicId,
                 messages: messages.map((message) => ({
                     id: message.publicId,
                     content: message.content,
-                    edited: message.edited,
                     authorId: message.author.publicId,
+                    editedAt: message.editedAt?.getTime() ?? null,
                     createdAt: message.createdAt.getTime(),
                 })),
+                version,
+                hasMore,
             });
         },
     );
@@ -72,8 +77,8 @@ export const messagesRoutes: FastifyPluginCallbackZod = (app, _options, done) =>
                 message: {
                     id: message.publicId,
                     content: message.content,
-                    edited: message.edited,
                     authorId: message.author.publicId,
+                    editedAt: message.editedAt?.getTime() ?? null,
                     createdAt: message.createdAt.getTime(),
                 },
             });

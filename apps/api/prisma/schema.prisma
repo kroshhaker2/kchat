@@ -13,12 +13,26 @@ enum UserRole {
   ADMIN
 }
 
+enum ChatOperation {
+  UPSERT
+  DELETE
+}
+
+enum ChatEntityType {
+  MESSAGE
+  CHAT
+  MEMBER
+  REACTION
+}
+
 model User {
   id           String @id @default(uuid(7)) @db.Uuid
   publicId     Int    @unique @default(autoincrement())
   
   username     String @unique
   nickname     String
+
+  version      BigInt @default(0)
 
   role         UserRole @default(USER)
 
@@ -59,6 +73,9 @@ model Chat {
 
   members       User[]
   messages      Message[]
+  chatChanges   ChatChange[]
+
+  version       BigInt @default(0)
 
   ownerId       String @db.Uuid
   owner         User   @relation("ChatOwner", fields: [ownerId], references: [id])
@@ -75,8 +92,6 @@ model Message {
 
   content      String
 
-  edited       Boolean @default(false)
-
   chatId       String @db.Uuid
   chat         Chat   @relation(fields: [chatId], references: [id], onDelete: Cascade)
 
@@ -84,5 +99,20 @@ model Message {
   author       User   @relation(fields: [authorId], references: [id], onDelete: Cascade)
 
   createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  editedAt     DateTime?
+}
+
+model ChatChange {
+  chatId         String @db.Uuid
+  chat           Chat   @relation(fields: [chatId], references: [id], onDelete: Cascade)
+
+  version        BigInt
+  entityType     ChatEntityType
+  entityId       String @db.Uuid
+  operation      ChatOperation
+
+  createdAt      DateTime @default(now())
+
+  @@id([chatId, version])
+  @@index([createdAt])
 }

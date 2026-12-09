@@ -15,7 +15,6 @@ import { env } from '#config/env.js';
 import { healthRoutes } from '#modules/health/health.routes.js';
 import { authRoutes } from '#modules/auth/auth.routes.js';
 import { chatsRoutes } from '#modules/chats/chats.routes.js';
-import { messagesRoutes } from '#modules/messages/messages.routes.js';
 import { usersRoutes } from '#modules/users/users.routes.js';
 
 import { registerErrorHandler } from '#plugins/error-handler.js';
@@ -83,7 +82,6 @@ export async function buildApp() {
     await app.register(healthRoutes, { prefix: '/v1/health' });
     await app.register(authRoutes, { prefix: '/v1/auth' });
     await app.register(chatsRoutes, { prefix: '/v1/chats' });
-    await app.register(messagesRoutes, { prefix: '/v1/chats' });
     await app.register(usersRoutes, { prefix: '/v1/users' });
 
     return app;
