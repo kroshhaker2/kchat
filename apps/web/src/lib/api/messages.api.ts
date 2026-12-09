@@ -15,7 +15,7 @@ export const messagesApi = {
             throw new Error(typeof message === 'string' ? message : 'Не удалось выполнить запрос');
         }
 
-        return messagesResponseSchema.parse(response.json());
+        return messagesResponseSchema.parse(await response.json());
     },
 
     async create(chatId: string, content: string) {
@@ -35,6 +35,6 @@ export const messagesApi = {
             throw new Error(typeof message === 'string' ? message : 'Не удалось выполнить запрос');
         }
 
-        return messageResponseSchema.parse(response.json());
+        return messageResponseSchema.parse(await response.json());
     },
 };

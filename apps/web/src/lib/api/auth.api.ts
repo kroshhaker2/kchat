@@ -57,6 +57,6 @@ export const auth = {
             return null;
         }
 
-        return meResponseSchema.parse(response.json());
+        return meResponseSchema.parse(await response.json());
     },
 };

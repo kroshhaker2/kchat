@@ -13,7 +13,7 @@ export const usersApi = {
             throw new Error(typeof message === 'string' ? message : 'Не удалось выполнить запрос');
         }
 
-        return userResponseSchema.parse(response.json());
+        return userResponseSchema.parse(await response.json());
     },
 
     async search(query: string) {
@@ -30,6 +30,6 @@ export const usersApi = {
             throw new Error(typeof message === 'string' ? message : 'Не удалось выполнить запрос');
         }
 
-        return usersResponseSchema.parse(response.json());
+        return usersResponseSchema.parse(await response.json());
     },
 };

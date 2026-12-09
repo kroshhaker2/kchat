@@ -15,7 +15,7 @@ export const chatsApi = {
             throw new Error(typeof message === 'string' ? message : 'Не удалось выполнить запрос');
         }
 
-        return chatsResponseSchema.parse(response.json());
+        return chatsResponseSchema.parse(await response.json());
     },
 
     async create(title: string) {
@@ -35,7 +35,7 @@ export const chatsApi = {
             throw new Error(typeof message === 'string' ? message : 'Не удалось выполнить запрос');
         }
 
-        return chatResponseSchema.parse(response.json());
+        return chatResponseSchema.parse(await response.json());
     },
 
     async addMember(chatId: number, userId: number) {
