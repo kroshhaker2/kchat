@@ -5,7 +5,7 @@ import styles from './Chat.module.css';
 import Header from './Header';
 
 interface ChatProps {
-    chatId: number;
+    chatId: string;
 }
 
 export default function Chat(props: ChatProps) {

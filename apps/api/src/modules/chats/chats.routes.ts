@@ -37,6 +37,7 @@ export const chatsRoutes: FastifyPluginCallbackZod = (app, _options, done) => {
                 chats: chats.map((chat) => ({
                     id: chat.id,
                     title: chat.title,
+                    version: Number(chat.version),
                     lastActivityAt: chat.lastActivityAt.getTime(),
                 })),
             });
@@ -67,6 +68,7 @@ export const chatsRoutes: FastifyPluginCallbackZod = (app, _options, done) => {
                 chat: {
                     id: chat.id,
                     title: chat.title,
+                    version: Number(chat.version),
                     lastActivityAt: chat.lastActivityAt.getTime(),
                 },
             });

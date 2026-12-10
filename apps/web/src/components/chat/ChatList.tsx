@@ -11,10 +11,10 @@ export default function ChatList() {
     const [chats, setChats] = createSignal<Chat[]>([]);
 
     createEffect(() => {
-        const subscription = liveQuery(() => db.chats.toArray()).subscribe({
-            next: (chats) => {
-                setChats(chats.sort((a, b) => (b.lastMessageAt ?? 0) - (a.lastMessageAt ?? 0)));
-            },
+        const subscription = liveQuery(() =>
+            db.chats.orderBy('lastActivityAt').reverse().toArray(),
+        ).subscribe({
+            next: setChats,
             error: console.error,
         });
 

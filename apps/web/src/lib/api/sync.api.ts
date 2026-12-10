@@ -3,7 +3,7 @@ import { syncQuerySchema, syncParamsSchema, syncResponseSchema } from '@site/sha
 const API_URL = 'http://localhost:3001';
 
 export const syncApi = {
-    async sync(chatId: string, sinceVersion: number | null) {
+    async sync(chatId: string, sinceVersion?: number) {
         const params = syncParamsSchema.parse({ chatId });
 
         const versionParam = sinceVersion?.toString();

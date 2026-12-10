@@ -65,14 +65,17 @@ export function createSyncService(prisma: PrismaClient) {
             for (const change of changes.values()) {
                 if (change.operation === 'UPSERT') {
                     if (change.entityType === 'MESSAGE') {
-                        upsertIds.messages.push(change.chatId);
+                        upsertIds.messages.push(change.entityId);
                     }
                 } else {
                     if (change.entityType === 'MESSAGE') {
-                        deleteIds.messages.push(change.chatId);
+                        deleteIds.messages.push(change.entityId);
                     }
                 }
             }
+
+            console.log(chat.id);
+            console.log(upsertIds.messages);
 
             const messages = await prisma.message.findMany({
                 where: {
@@ -89,7 +92,7 @@ export function createSyncService(prisma: PrismaClient) {
                     messages: messages.map((message) => ({
                         ...message,
                         editedAt: message.editedAt?.getTime() ?? null,
-                        createdAt: message.createdAt?.getTime(),
+                        createdAt: message.createdAt.getTime(),
                     })),
                 },
                 delete: deleteIds,
