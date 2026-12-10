@@ -4,6 +4,8 @@ export interface Chat {
     id: string;
     title: string;
     lastActivityAt: number;
+    cachedVersion: number | null;
+    knownVersion: number | null;
 }
 
 export interface Message {
