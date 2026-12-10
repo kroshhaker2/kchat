@@ -45,7 +45,7 @@ export function SearchResults(props: SearchResultsProps) {
                         onClick={
                             params.chatId
                                 ? async () => {
-                                      await chatsService.addMember(Number(params.chatId), user.id);
+                                      await chatsService.addMember(params.chatId!, user.id);
                                   }
                                 : undefined
                         }

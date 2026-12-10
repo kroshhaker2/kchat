@@ -8,7 +8,7 @@ import { Chat, db } from '~/lib/db';
 import styles from './Header.module.css';
 
 interface HeaderProps {
-    chatId: number;
+    chatId: string;
 }
 
 export default function Header(props: HeaderProps) {

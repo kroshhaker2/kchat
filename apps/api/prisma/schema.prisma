@@ -105,7 +105,7 @@ model ChatChange {
 
   version        BigInt
   entityType     ChatEntityType
-  entityPublicId String @db.Uuid
+  entityId       String @db.Uuid
   operation      ChatOperation
 
   createdAt      DateTime @default(now())

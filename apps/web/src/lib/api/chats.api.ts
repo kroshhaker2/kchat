@@ -38,7 +38,7 @@ export const chatsApi = {
         return chatResponseSchema.parse(await response.json());
     },
 
-    async addMember(chatId: number, userId: number) {
+    async addMember(chatId: string, userId: string) {
         const response = await fetch(`${API_URL}/v1/chats/${chatId}/members`, {
             method: 'POST',
             headers: {

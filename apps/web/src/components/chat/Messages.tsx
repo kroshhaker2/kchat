@@ -1,15 +1,15 @@
 import { createEffect, createResource, createSignal, For, onCleanup } from 'solid-js';
 import { liveQuery } from 'dexie';
 import { db, Message } from '~/lib/db';
-import { messagesService } from '~/lib/services/messages.service';
 import { usersService } from '~/lib/services/users.service';
 import { formatTime } from '~/lib/utils/format';
 import Avatar from '../ui/Avatar';
 
 import styles from './Messages.module.css';
+import { syncService } from '~/lib/services/sync.service';
 
 interface MessageProps {
-    chatId: number;
+    chatId: string;
 }
 
 export default function Messages(props: MessageProps) {
@@ -18,7 +18,7 @@ export default function Messages(props: MessageProps) {
     createEffect(() => {
         const chatId = props.chatId;
 
-        messagesService.sync(chatId);
+        syncService.sync(chatId);
 
         const subscription = liveQuery(() =>
             db.messages.where('chatId').equals(chatId).sortBy('createdAt'),

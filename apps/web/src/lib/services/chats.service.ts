@@ -33,7 +33,7 @@ export const chatsService = {
         });
     },
 
-    async addMember(chatId: number, userId: number): Promise<void> {
+    async addMember(chatId: string, userId: string): Promise<void> {
         await chatsApi.addMember(chatId, userId);
     },
 };

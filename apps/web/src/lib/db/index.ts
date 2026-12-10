@@ -34,7 +34,7 @@ class ChatDatabase extends Dexie {
         super('ChatDatabase');
 
         this.version(3).stores({
-            chats: 'id, lastMessageAt',
+            chats: 'id, lastActivityAt',
             messages: 'id, chatId, authorId, createdAt, [chatId+createdAt]',
             users: 'id',
         });

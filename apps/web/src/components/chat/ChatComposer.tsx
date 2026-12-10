@@ -6,7 +6,7 @@ import { messagesApi } from '~/lib/api/messages.api';
 import styles from './ChatComposer.module.css';
 
 interface ChatComposerProps {
-    chatId: number;
+    chatId: string;
 }
 
 export default function ChatComposer(props: ChatComposerProps) {

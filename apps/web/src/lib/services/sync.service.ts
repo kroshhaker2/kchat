@@ -1,5 +1,6 @@
+import { Sync } from '@site/shared';
 import { syncApi } from '../api/sync.api';
-import { db, Message } from '../db';
+import { db } from '../db';
 import { chatsService } from './chats.service';
 
 export const syncService = {
@@ -15,34 +16,24 @@ export const syncService = {
         if (knownVersion === null) chatsService.sync();
 
         if (cachedVersion === null) {
+            const sync = await syncApi.sync(chatId);
 
+            if (sync.mode !== 'snapshot')
+                throw new Error(`Expected snapshot, received ${sync.mode}`);
+
+            replaceCache(chatId, sync);
             return;
-        };
+        }
 
         const sync = await syncApi.sync(chatId, cachedVersion);
 
         switch (sync.mode) {
             case 'snapshot':
-                replaceCache(chatId, sync.messages, sync.version);
+                replaceCache(chatId, sync);
                 break;
 
             case 'delta':
-                await db.transaction('rw', [db.chats, db.messages], async () => {
-                    await db.messages.bulkPut(
-                        sync.upsert.messages.map((message) => ({
-                            ...message,
-                            chatId: chatId,
-                            status: 'sent' as const,
-                        })),
-                    );
-
-                    await db.messages.bulkDelete(sync.delete.messages);
-
-                    await db.chats.update(chatId, {
-                        cachedVersion: sync.version,
-                    });
-                });
-
+                deltaCache(chatId, sync);
                 break;
 
             case 'noop':
@@ -51,11 +42,7 @@ export const syncService = {
     },
 };
 
-async function replaceCache(
-    chatId: string,
-    messages: Omit<Message, 'status' | 'chatId'>[],
-    version: number,
-) {
+async function replaceCache(chatId: string, sync: Extract<Sync, { mode: 'snapshot' }>) {
     await db.transaction('rw', [db.chats, db.messages], async () => {
         await db.messages
             .where('chatId')
@@ -64,7 +51,7 @@ async function replaceCache(
             .delete();
 
         await db.messages.bulkPut(
-            messages.map((message) => ({
+            sync.messages.map((message) => ({
                 ...message,
                 chatId,
                 status: 'sent' as const,
@@ -72,7 +59,25 @@ async function replaceCache(
         );
 
         await db.chats.update(chatId, {
-            cachedVersion: version,
+            cachedVersion: sync.version,
+        });
+    });
+}
+
+async function deltaCache(chatId: string, sync: Extract<Sync, { mode: 'delta' }>) {
+    await db.transaction('rw', [db.chats, db.messages], async () => {
+        await db.messages.bulkPut(
+            sync.upsert.messages.map((message) => ({
+                ...message,
+                chatId: chatId,
+                status: 'sent' as const,
+            })),
+        );
+
+        await db.messages.bulkDelete(sync.delete.messages);
+
+        await db.chats.update(chatId, {
+            cachedVersion: sync.version,
         });
     });
 }
