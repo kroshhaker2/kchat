@@ -7,9 +7,30 @@ export const chatsService = {
     },
 
     async sync(): Promise<void> {
-        const { chats } = await chatsApi.getMany();
+        const response = await chatsApi.getMany();
 
-        await db.chats.bulkPut(chats);
+        await db.transaction('rw', db.chats, async () => {
+            const existing = await db.chats.bulkGet(response.chats.map((chat) => chat.id));
+
+            const chats: Chat[] = [];
+
+            for (let i = 0; i < response.chats.length; i++) {
+                const { version, ...chat } = response.chats[i];
+                const local = existing[i];
+
+                if (local?.knownVersion && local.knownVersion > version) {
+                    continue;
+                }
+
+                chats.push({
+                    ...chat,
+                    knownVersion: version,
+                    cachedVersion: local?.cachedVersion ?? null,
+                });
+            }
+
+            await db.chats.bulkPut(chats);
+        });
     },
 
     async addMember(chatId: number, userId: number): Promise<void> {

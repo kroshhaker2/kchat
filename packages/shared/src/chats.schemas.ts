@@ -1,10 +1,12 @@
 import { z } from 'zod';
 
 import { unixTimestampMsSchema } from './timestamps.schemas.js';
+import { versionSchema } from './versions.schemas.js';
 
 export const chatSchema = z.object({
     id: z.uuidv7(),
     title: z.string(),
+    version: versionSchema,
     lastActivityAt: unixTimestampMsSchema,
 });
 
