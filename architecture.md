@@ -42,21 +42,7 @@
 
 # WebSockets
 
-**example**
-
-```json
-{
-    "type": "message.created",
-    "eventId": 10582,
-    "chatId": 1234,
-    "data": {
-        "id": 1234,
-        "authorId": 1234,
-        "content": "Привет",
-        "createdAt": 4341353453434
-    }
-}
-```
+`/packages/shared/src/realtime.types.ts`
 
 **Events**
 

@@ -4,6 +4,12 @@
     gap: 0.5rem;
 }
 
+.messages {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
 .bubble {
     width: fit-content;
     max-width: 35rem;

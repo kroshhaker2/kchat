@@ -16,10 +16,12 @@ import { healthRoutes } from '#modules/health/health.routes.js';
 import { authRoutes } from '#modules/auth/auth.routes.js';
 import { chatsRoutes } from '#modules/chats/chats.routes.js';
 import { usersRoutes } from '#modules/users/users.routes.js';
+import { realtimeRoutes } from '#modules/realtime/realtime.routes.js';
 
 import { registerErrorHandler } from '#plugins/error-handler.js';
 import { prismaPlugin } from '#plugins/prisma.js';
 import { authenticationPlugin } from '#plugins/authentication.js';
+import { realtimePlugin } from '#plugins/realtime.js';
 
 export async function buildApp() {
     const app = Fastify({
@@ -78,11 +80,13 @@ export async function buildApp() {
 
     await app.register(prismaPlugin);
     await app.register(authenticationPlugin);
+    await app.register(realtimePlugin);
 
     await app.register(healthRoutes, { prefix: '/v1/health' });
     await app.register(authRoutes, { prefix: '/v1/auth' });
     await app.register(chatsRoutes, { prefix: '/v1/chats' });
     await app.register(usersRoutes, { prefix: '/v1/users' });
+    await app.register(realtimeRoutes, { prefix: '/v1/ws' });
 
     return app;
 }
