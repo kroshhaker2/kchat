@@ -1,7 +1,8 @@
 import { createChatsService } from '#modules/chats/chats.service.js';
+import type { ConnectionManager } from '#modules/realtime/realtime.connections.js';
 import type { Message, PrismaClient } from '#prisma/client.js';
 
-export function createMessagesService(prisma: PrismaClient) {
+export function createMessagesService(prisma: PrismaClient, connections: ConnectionManager) {
     const chatsService = createChatsService(prisma);
 
     return {
@@ -34,7 +35,7 @@ export function createMessagesService(prisma: PrismaClient) {
         async create(chatId: string, userId: string, content: string): Promise<Message> {
             const chat = await chatsService.getById(chatId, userId);
 
-            const message = prisma.$transaction(async (tx) => {
+            const message = await prisma.$transaction(async (tx) => {
                 const { version } = await tx.chat.update({
                     where: { id: chat.id },
                     data: {
@@ -65,6 +66,19 @@ export function createMessagesService(prisma: PrismaClient) {
                 });
 
                 return message;
+            });
+
+            connections.sendToChat(chatId, {
+                type: 'message.created',
+                data: {
+                    chatId,
+                    messageId: message.id,
+                    content: message.content,
+                    authorId: message.authorId,
+                    version: Number(chat.version) + 1,
+                    editedAt: message.editedAt?.getTime() ?? null,
+                    createdAt: message.createdAt.getTime(),
+                },
             });
 
             return message;

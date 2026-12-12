@@ -74,9 +74,6 @@ export function createSyncService(prisma: PrismaClient) {
                 }
             }
 
-            console.log(chat.id);
-            console.log(upsertIds.messages);
-
             const messages = await prisma.message.findMany({
                 where: {
                     chatId: chat.id,

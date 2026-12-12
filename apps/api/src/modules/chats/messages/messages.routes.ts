@@ -9,7 +9,7 @@ import {
 import { createMessagesService } from './messages.service.js';
 
 export const messagesRoutes: FastifyPluginCallbackZod = (app, _options, done) => {
-    const messagesService = createMessagesService(app.prisma);
+    const messagesService = createMessagesService(app.prisma, app.connections);
 
     app.get(
         '/:chatId/messages',

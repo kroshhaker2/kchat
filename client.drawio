@@ -42,7 +42,7 @@
                 <mxCell id="18" style="edgeStyle=none;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="15" target="17" edge="1">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="15" value="Проверка авторизации" style="whiteSpace=wrap;html=1;" parent="1" vertex="1">
+                <mxCell id="15" value="AuthProvider" style="whiteSpace=wrap;html=1;" parent="1" vertex="1">
                     <mxGeometry x="183" y="110" width="120" height="60" as="geometry"/>
                 </mxCell>
                 <mxCell id="22" style="edgeStyle=none;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="17" target="21" edge="1">
@@ -54,7 +54,7 @@
                 <mxCell id="211" style="edgeStyle=none;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="21" target="58" edge="1">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="21" value="Connect WS" style="whiteSpace=wrap;html=1;" parent="1" vertex="1">
+                <mxCell id="21" value="RealtimeProvider" style="whiteSpace=wrap;html=1;" parent="1" vertex="1">
                     <mxGeometry x="183" y="300" width="120" height="60" as="geometry"/>
                 </mxCell>
                 <mxCell id="62" style="edgeStyle=none;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="58" target="61" edge="1">
@@ -62,6 +62,9 @@
                 </mxCell>
                 <mxCell id="58" value="GET /chats" style="whiteSpace=wrap;html=1;fillColor=#76608a;fontColor=#ffffff;strokeColor=#432D57;" parent="1" vertex="1">
                     <mxGeometry x="183" y="400" width="120" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="261" style="edgeStyle=none;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="61" target="260">
+                    <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
                 <mxCell id="61" value="&lt;span style=&quot;color: rgb(240, 240, 240);&quot;&gt;Обновить мета&lt;/span&gt;&lt;br style=&quot;color: rgb(240, 240, 240);&quot;&gt;&lt;span style=&quot;color: rgb(240, 240, 240);&quot;&gt;чата&lt;/span&gt;" style="whiteSpace=wrap;html=1;fillColor=#008a00;fontColor=#ffffff;strokeColor=#005700;" parent="1" vertex="1">
                     <mxGeometry x="340" y="400" width="120" height="60" as="geometry"/>
@@ -297,7 +300,7 @@
                 <mxCell id="244" value="GET /chats/{id}/sync" style="whiteSpace=wrap;html=1;fillColor=#76608a;fontColor=#ffffff;strokeColor=#432D57;" parent="1" vertex="1">
                     <mxGeometry x="1152.5" y="930" width="137.5" height="60" as="geometry"/>
                 </mxCell>
-                <mxCell id="257" style="edgeStyle=none;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="246" target="256">
+                <mxCell id="257" style="edgeStyle=none;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="246" target="256" edge="1">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
                 <mxCell id="246" value="Получить чат" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
@@ -312,14 +315,17 @@
                 <mxCell id="252" value="Получить список чатов" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
                     <mxGeometry x="710" y="615" width="120" height="60" as="geometry"/>
                 </mxCell>
-                <mxCell id="259" style="edgeStyle=none;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="256" target="258">
+                <mxCell id="259" style="edgeStyle=none;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="256" target="258" edge="1">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="256" value="Удалить кэш чата" style="whiteSpace=wrap;html=1;" vertex="1" parent="1">
+                <mxCell id="256" value="Удалить кэш чата" style="whiteSpace=wrap;html=1;" parent="1" vertex="1">
                     <mxGeometry x="690" y="880" width="120" height="60" as="geometry"/>
                 </mxCell>
-                <mxCell id="258" value="Заполнить новым" style="whiteSpace=wrap;html=1;" vertex="1" parent="1">
+                <mxCell id="258" value="Заполнить новым" style="whiteSpace=wrap;html=1;" parent="1" vertex="1">
                     <mxGeometry x="690" y="990" width="120" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="260" value="подписаться к чатам" style="whiteSpace=wrap;html=1;" vertex="1" parent="1">
+                    <mxGeometry x="500" y="400" width="120" height="60" as="geometry"/>
                 </mxCell>
             </root>
         </mxGraphModel>
